@@ -286,7 +286,7 @@ var SIG=Math.sqrt(W.reduce(function(s,w,i){return s+w*Math.pow(CAMBIOS[i]-MU_EWM
 var EVENTOS=[
 ];
 
-var NOTICIAS={fecha_actualizacion:'7 dic', peso_max:0.10, techo_max: 0.2, nivel:1, nota:'Nivel 1 se mantiene (presion devaluatoria moderada). BCV 936,35 (fecha valor 7 dic), +1,08% desde 926,36 (27 nov), con ritmo diario desacelerando (+0,13% y +0,09% las ultimas dos sesiones; nov +4,4%, tercer menor alza de 2026; inflacion nov 3,7%, la menor en 26 meses). Riesgo hacia adelante: desembolso de aguinaldos y Bono Unico Familiar de diciembre (liquidez en bolivares), fondo de intervencion casi agotado, ruido politico por amenaza del equipo de Machado de revisar contratos petroleros (4 dic) y advertencia de la Casa Blanca (6-7 dic). techo_max=0.20 sin cambio; EVENTOS vacio. Fuentes: La Patilla (3 dic 2026), Finanzas Digital (13 nov y 4 dic 2026), Radio Paulina/Axios (7 dic 2026).'};
+var NOTICIAS={fecha_actualizacion:'11 dic', peso_max:0.10, techo_max: 0.2, nivel:0, nota:'Nivel 1 -> 0 (neutral). BCV 939,32 (11 dic) vs 934,30 (3 dic): +0,5% en 6 sesiones, alzas diarias de 0,04-0,11%. A favor de presion: aguinaldos/bonos de diciembre y ruido politico (Rubio vs. plan de Machado de revisar contratos petroleros, 10 dic). En contra: BCV proyecta ~1.680 MM$ de intervencion en diciembre y anticipa menor brecha por demanda estacional de bolivares (brecha ~15-16%); exportaciones petroleras a EEUU en maximos y China reanuda compras de crudo. techo_max=0.20 sin cambio; EVENTOS vacio. Fuentes: El Nacional y Noticiero Digital (3 dic 2026), 2001online/Banca y Negocios (8 dic), Confirmado/Aporrea (10 dic), La Jornada (8 dic), Finanzas Digital (11 dic).'};
 var K_NOTICIAS=0.75;
 
 var base=TASAS[TASAS.length-1];
@@ -329,7 +329,7 @@ var MU=PESO_PRE*MU_PRE+PESO_EVENTO*MU_EVENTO+PESO_NOTICIAS*MU_NOTICIAS;
 // MARGEN DE SEGURIDAD (instruccion de Natalino 18 nov 2026: la tasa estimada debe quedar POR ENCIMA de la real).
 // m1w/m2w = percentil 90 de (real / pronostico_base - 1) sobre los ultimos 60 pronosticos resueltos de FORECAST_LOG
 // -> la tasa real supera al pronostico ~10% de las veces. Recalibrado cada semana por la tarea semanal.
-var MARGEN={m1w:0.0085, m2w:0.0099, fecha_calibracion:'7 dic', percentil:0.90, ventana:60};
+var MARGEN={m1w:0.0085, m2w:0.0099, fecha_calibracion:'11 dic', percentil:0.90, ventana:60};
 function margenT(t){return t<=5?MARGEN.m1w*t/5:MARGEN.m1w+(MARGEN.m2w-MARGEN.m1w)*(t-5)/5;}
 
 var F=[];
